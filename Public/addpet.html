@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give Pet Form</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f97316', // Orange-500 equivalent
+                        'primary-foreground': '#ffffff',
+                        muted: '#f3f4f6',
+                        'muted-foreground': '#6b7280',
+                        border: '#e5e7eb',
+                    },
+                    boxShadow: {
+                        'warm': '0 4px 6px -1px rgba(249, 115, 22, 0.1), 0 2px 4px -1px rgba(249, 115, 22, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #fff; }
+        .hidden-step { display: none; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body class="p-4 md:p-8 max-w-4xl mx-auto">
+
+    <div id="step-1" class="fade-in">
+        <form id="petForm" class="space-y-6">
+            
+            <div class="flex flex-col items-center justify-center mb-8 bg-muted/30 p-8 rounded-3xl border border-dashed border-gray-200 hover:bg-muted/50 transition-colors">
+                <label class="cursor-pointer group text-center w-full">
+                    <div id="image-preview-container" class="hidden relative inline-block">
+                        <img id="image-preview" src="" alt="Pet Preview" class="w-40 h-40 object-cover rounded-2xl shadow-lg group-hover:scale-105 transition-transform">
+                        <div class="absolute inset-0 bg-black/40 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-medium">
+                            Change Photo
+                        </div>
+                    </div>
+                    
+                    <div id="image-placeholder" class="w-40 h-40 bg-white rounded-2xl flex flex-col items-center justify-center border-2 border-gray-100 shadow-sm group-hover:border-primary group-hover:shadow-md transition-all mx-auto">
+                        <div class="bg-primary/10 p-4 rounded-full mb-3 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i data-lucide="image-plus" class="w-8 h-8"></i>
+                        </div>
+                        <span class="text-sm font-semibold text-muted-foreground group-hover:text-primary">Upload Photo</span>
+                    </div>
+                    
+                    <input type="file" id="imageFile" accept="image/*" class="hidden">
+                </label>
+            </div>
+
+            <div class="space-y-6">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="heart" class="w-5 h-5 text-primary"></i>
+                    <h3 class="font-semibold text-lg">Pet Details</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium leading-none">Pet Name *</label>
+                        <input type="text" id="petName" required class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" placeholder="e.g. Bella">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium leading-none">Species *</label>
+                        <input type="text" id="petSpecies" required class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" placeholder="Dog, Cat...">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium leading-none">Breed *</label>
+                        <input type="text" id="petBreed" required class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" placeholder="e.g. Golden Retriever">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium leading-none">Age (Years)</label>
+                        <input type="number" id="petAge" class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium leading-none">Daily Food Needs *</label>
+                        <input type="text" id="dailyFood" required class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" placeholder="e.g. 2 cups dry food">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium leading-none">Walking/Activity *</label>
+                        <input type="text" id="walkingFrequency" required class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" placeholder="e.g. 2 walks per day">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Health Condition / Medical History *</label>
+                    <textarea id="healthCondition" required class="flex min-h-[100px] w-full rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" placeholder="Please describe any allergies, medications, or past surgeries..."></textarea>
+                </div>
+
+                <div class="bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
+                    <div class="flex items-center gap-2 mb-4 text-blue-800">
+                        <i data-lucide="upload" class="w-5 h-5"></i>
+                        <h3 class="font-semibold">Health & Documents</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3 rounded-xl border border-blue-100 hover:border-blue-300 transition-colors">
+                            <label class="block mb-2 text-xs font-semibold text-muted-foreground uppercase">Vaccine Certificate</label>
+                            <input type="file" id="vaccinationFile" accept="image/*,.pdf" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-blue-100 hover:border-blue-300 transition-colors">
+                            <label class="block mb-2 text-xs font-semibold text-muted-foreground uppercase">Medical Report (Optional)</label>
+                            <input type="file" id="healthReportFile" accept="image/*,.pdf" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-medium leading-none">Current Location *</label>
+                    <input type="text" id="petLocation" required class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" placeholder="City, State">
+                </div>
+
+                <div class="border-t pt-6">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="home" class="w-5 h-5 text-primary"></i>
+                        <h3 class="font-semibold text-lg">Owner Details</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium leading-none">Full Name *</label>
+                            <input type="text" id="ownerName" required class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium leading-none">Age *</label>
+                            <input type="number" id="ownerAge" required class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium leading-none">Current Location *</label>
+                            <input type="text" id="ownerLocation" required class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium leading-none">Adoption Fee (Optional)</label>
+                            <input type="number" id="amount" step="0.01" class="flex h-11 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full h-12 text-lg font-medium text-white bg-primary hover:bg-orange-600 rounded-xl shadow-warm hover:shadow-lg transition-all flex items-center justify-center">
+                Proceed to Category Selection
+            </button>
+        </form>
+    </div>
+
+    <div id="step-2" class="hidden-step fade-in">
+        <div class="pt-8 pb-8 text-center space-y-8">
+            <div>
+                <div class="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                    <i data-lucide="check-circle-2" class="w-8 h-8 text-primary"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Details Captured!</h2>
+                <p class="text-muted-foreground max-w-md mx-auto">
+                    We have your pet's information. Where would you like to list this profile?
+                </p>
+            </div>
+
+            <div class="grid gap-4 max-w-md mx-auto">
+                <button onclick="handleFinalSubmit('adoption')" class="h-auto p-4 flex items-center justify-start gap-4 bg-white border-2 border-orange-100 hover:border-primary hover:bg-orange-50 text-gray-900 transition-all group rounded-xl w-full">
+                    <div class="bg-orange-100 p-3 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block font-bold text-lg">For Adoption</span>
+                        <span class="text-sm text-muted-foreground">Find a new loving home</span>
+                    </div>
+                </button>
+
+                <button onclick="handleFinalSubmit('lost')" class="h-auto p-4 flex items-center justify-start gap-4 bg-white border-2 border-blue-100 hover:border-blue-500 hover:bg-blue-50 text-gray-900 transition-all group rounded-xl w-full">
+                    <div class="bg-blue-100 p-3 rounded-lg group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block font-bold text-lg">Lost & Found</span>
+                        <span class="text-sm text-muted-foreground">Report as missing/found</span>
+                    </div>
+                </button>
+
+                <button onclick="handleFinalSubmit('hosting')" class="h-auto p-4 flex items-center justify-start gap-4 bg-white border-2 border-green-100 hover:border-green-500 hover:bg-green-50 text-gray-900 transition-all group rounded-xl w-full">
+                    <div class="bg-green-100 p-3 rounded-lg group-hover:bg-green-500 group-hover:text-white transition-colors">
+                        <i data-lucide="home" class="w-6 h-6"></i>
+                    </div>
+                    <div class="text-left">
+                        <span class="block font-bold text-lg">Request Hosting</span>
+                        <span class="text-sm text-muted-foreground">Find temporary care</span>
+                    </div>
+                </button>
+            </div>
+
+            <button onclick="goBack()" class="mt-4 text-sm font-medium hover:bg-gray-100 px-4 py-2 rounded-lg transition-colors flex items-center justify-center mx-auto">
+                <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Back to Edit
+            </button>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script>
+        // --- 1. CONFIGURATION ---
+        // REPLACE THESE WITH YOUR ACTUAL SUPABASE CREDENTIALS
+        const SUPABASE_URL = 'https://your-project.supabase.co';
+        const SUPABASE_KEY = 'your-anon-key';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // --- 2. ICON INITIALIZATION ---
+        lucide.createIcons();
+
+        // --- 3. STATE MANAGEMENT ---
+        let formData = {};
+        let files = {
+            image: null,
+            vaccination: null,
+            healthReport: null
+        };
+
+        // --- 4. DOM ELEMENTS ---
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const imgInput = document.getElementById('imageFile');
+        const imgPreview = document.getElementById('image-preview');
+        const imgPreviewContainer = document.getElementById('image-preview-container');
+        const imgPlaceholder = document.getElementById('image-placeholder');
+
+        // --- 5. EVENT LISTENERS ---
+
+        // Image Preview Logic
+        imgInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                files.image = file;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imgPreview.src = e.target.result;
+                    imgPreviewContainer.classList.remove('hidden');
+                    imgPlaceholder.classList.add('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Other File Inputs
+        document.getElementById('vaccinationFile').addEventListener('change', (e) => files.vaccination = e.target.files[0]);
+        document.getElementById('healthReportFile').addEventListener('change', (e) => files.healthReport = e.target.files[0]);
+
+        // Form Submit (Go to Step 2)
+        document.getElementById('petForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Gather Data
+            formData = {
+                petName: document.getElementById('petName').value,
+                petSpecies: document.getElementById('petSpecies').value,
+                petBreed: document.getElementById('petBreed').value,
+                petAge: document.getElementById('petAge').value,
+                dailyFood: document.getElementById('dailyFood').value,
+                walkingFrequency: document.getElementById('walkingFrequency').value,
+                healthCondition: document.getElementById('healthCondition').value,
+                petLocation: document.getElementById('petLocation').value,
+                ownerName: document.getElementById('ownerName').value,
+                ownerAge: document.getElementById('ownerAge').value,
+                ownerLocation: document.getElementById('ownerLocation').value,
+                amount: document.getElementById('amount').value
+            };
+
+            // Switch Steps
+            step1.classList.add('hidden-step');
+            step2.classList.remove('hidden-step');
+            window.scrollTo(0, 0);
+        });
+
+        // Back Button
+        function goBack() {
+            step2.classList.add('hidden-step');
+            step1.classList.remove('hidden-step');
+        }
+
+        // Helper: File Upload to Supabase Storage
+        async function uploadFileToSupabase(file, bucket, userId) {
+            if (!file) return null;
+            const fileExt = file.name.split('.').pop();
+            const fileName = `${userId}/${Math.random()}.${fileExt}`;
+            const { data, error } = await supabase.storage.from(bucket).upload(fileName, file);
+            
+            if (error) {
+                console.error("Upload Error:", error);
+                return null;
+            }
+            
+            const { data: publicData } = supabase.storage.from(bucket).getPublicUrl(fileName);
+            return publicData.publicUrl;
+        }
+
+        // Helper: Show Toast
+        function showToast(message, type = "success") {
+            Toastify({
+                text: message,
+                duration: 3000,
+                gravity: "top", 
+                position: "right", 
+                style: {
+                    background: type === "error" ? "#ef4444" : "#22c55e",
+                    borderRadius: "8px"
+                }
+            }).showToast();
+        }
+
+        // --- 6. FINAL SUBMISSION ---
+        async function handleFinalSubmit(category) {
+            showToast("Submitting...", "info");
+
+            // Check Auth
+            const { data: { user } } = await supabase.auth.getUser();
+            
+            // FOR DEMO PURPOSES: If no auth is set up, we'll fake a user ID so the code doesn't crash immediately.
+            // In production, uncomment the return statement below.
+            let userId = user ? user.id : 'anon_user_id';
+            
+            if (!user) {
+                console.warn("User not logged in. Using 'anon_user_id' for demo.");
+                // showToast("Please log in to submit", "error");
+                // return; 
+            }
+
+            // 1. Upload Files
+            let imageUrl = "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400"; // Default
+            let vaccinationUrl = null;
+            let healthReportUrl = null;
+
+            if (files.image) {
+                const url = await uploadFileToSupabase(files.image, "pet-images", userId);
+                if (url) imageUrl = url;
+            }
+            if (files.vaccination) {
+                const url = await uploadFileToSupabase(files.vaccination, "pet-documents", userId);
+                if (url) vaccinationUrl = url;
+            }
+            if (files.healthReport) {
+                const url = await uploadFileToSupabase(files.healthReport, "pet-documents", userId);
+                if (url) healthReportUrl = url;
+            }
+
+            // 2. Insert Data
+            let error = null;
+            let result = null;
+
+            // PREPARE DB OBJECT
+            try {
+                if (category === 'adoption') {
+                    result = await supabase.from("pets_for_adoption").insert({
+                        owner_id: userId,
+                        pet_name: formData.petName,
+                        pet_breed: formData.petBreed,
+                        pet_age: parseInt(formData.petAge) || null,
+                        pet_species: formData.petSpecies,
+                        health_condition: formData.healthCondition,
+                        vaccination_proof_url: vaccinationUrl,
+                        health_report_url: healthReportUrl,
+                        daily_food: formData.dailyFood,
+                        walking_frequency: formData.walkingFrequency,
+                        pet_location: formData.petLocation,
+                        owner_name: formData.ownerName,
+                        owner_age: parseInt(formData.ownerAge),
+                        owner_location: formData.ownerLocation,
+                        amount: formData.amount ? parseFloat(formData.amount) : null,
+                        main_image_url: imageUrl
+                    });
+                } 
+                else if (category === 'lost') {
+                    result = await supabase.from("lost_pets").insert({
+                        owner_id: userId,
+                        pet_name: formData.petName,
+                        pet_breed: formData.petBreed,
+                        pet_species: formData.petSpecies,
+                        pet_age: parseInt(formData.petAge) || null,
+                        description: `Health: ${formData.healthCondition}. Food Needs: ${formData.dailyFood}`,
+                        lost_location: formData.petLocation,
+                        image_url: imageUrl,
+                        health_report_url: healthReportUrl,
+                        reward_amount: formData.amount ? parseFloat(formData.amount) : null
+                    });
+                }
+                else if (category === 'hosting') {
+                    result = await supabase.from("hosting_requests").insert({
+                        owner_id: userId,
+                        pet_name: formData.petName,
+                        pet_type: formData.petSpecies,
+                        breed: formData.petBreed,
+                        location: formData.petLocation,
+                        start_date: new Date().toISOString(),
+                        end_date: new Date(Date.now() + 86400000 * 7).toISOString(),
+                        care_instructions: `Food: ${formData.dailyFood}. Walks: ${formData.walkingFrequency}. Health: ${formData.healthCondition}`,
+                        image_url: imageUrl
+                    });
+                }
+                
+                if (result && result.error) throw result.error;
+
+                showToast(`Successfully listed for ${category}!`);
+                
+                // Reset Form (Reload page or clear fields)
+                setTimeout(() => window.location.reload(), 2000);
+
+            } catch (err) {
+                console.error("Submission Error:", err);
+                showToast("Failed to submit. Check console for details.", "error");
+            }
+        }
+    </script>
+</body>
+</html>

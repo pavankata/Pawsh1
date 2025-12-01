@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to PAWSH - Pet Hosting & Adoption</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">PAWSH</h1>
+            <nav>
+                <ul id="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="login.html" class="btn btn-secondary">Login</a></li>
+                    <li><a href="signup.html" class="btn">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Find Your Perfect Pet Companion</h2>
+                <p>Host a pet for a short time or find a new friend to adopt forever.</p>
+                <a href="pets.html" class="btn">Browse Pets</a> 
+            </div>
+        </section>
+
+        <section id="features" class="container section">
+            <h3>Your Pet Community Hub</h3>
+            <div class="feature-grid">
+                
+                <div class="feature-card">
+                    <h4>Browse & Adopt</h4>
+                    <p>Find your next best friend. Browse our listings of pets ready for a forever home.</p>
+                    <a href="pets.html" class="btn">Browse Pets</a> 
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Pet Hosting Payouts</h4>
+                    <p>Love pets but can't commit? Host an animal temporarily and get paid for it!</p>
+                    <a href="#pet-hosting" class="btn">Learn More</a>
+                </div>
+
+                <div class="feature-card">
+                    <h4>List Your Pet</h4>
+                    <p>Need to find a host for your pet or list them for adoption? Start here.</p>
+                    <a href="add-pet.html" class="btn">Add a Pet</a> 
+                </div>
+
+                <div class="feature-card">
+                    <h4>Lost & Found</h4>
+                    <p>A community watch to help reunite lost pets with their worried owners.</p>
+                    <a href="#lost-and-found" class="btn">See Alerts</a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section id="pet-listings" class="container section section-light">
+            <h3>Featured Pets</h3>
+            
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label for="filter-type">Animal</label>
+                    <select id="filter-type" name="type"><option value="all">All</option></select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-color">Color</label>
+                    <select id="filter-color" name="color"><option value="all">All</option></select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-gender">Gender</label>
+                    <select id="filter-gender" name="gender"><option value="all">All</option></select>
+                </div>
+                <button class="btn" id="filter-btn">Apply Filters</button>
+            </div>
+
+            <div class="grid" id="pets-grid">
+                <div class="pet-card">
+                    <img src="https://i.ibb.co/hC8j3z8/buddy.jpg" alt="Buddy">
+                    <h4>Buddy</h4>
+                    <p>Golden Retriever, 3 years old</p>
+                    <span class="status-badge">Available for Hosting</span>
+                </div>
+                <div class="pet-card">
+                    <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?q=80&w=1780" alt="Mittens">
+                    <h4>Mittens</h4>
+                    <p>Tabby Cat, 2 years old</p>
+                    <span class="status-badge">Available for Hosting</span>
+                </div>
+                <div class="pet-card">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=1862" alt="Rex">
+                    <h4>Rex</h4>
+                    <p>German Shepherd, 5 years old</p>
+                    <span class="status-badge">Available for Adoption</span>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="pets.html" class="btn btn-secondary">View All Listings</a> 
+            </div>
+        </section>
+        
+        
+        <section id="pet-hosting" class="container section">
+            <h3>Become a PAWSH Host</h3>
+            <div class="hosting-content">
+                <img src="https://i.ibb.co/v4K7c8S/hosting.png" alt="Pet Hosting" class="hosting-image">
+                <div class="hosting-text">
+                    <h4>Get Paid to Play</h4>
+                    <p>Join our network of trusted pet hosts. You provide a temporary, loving home, and we provide the pets. It's the perfect way to earn extra income while doing what you love.</p>
+                    <p><strong>Secure & Simple Payouts:</strong> After you complete a hosting job, your payment is processed securely. Our system uses industry-leading payout providers (like **RazorpayX** and **PayPal**) to send money directly to your bank account or UPI).</p>
+                    <a href="signup.html" class="btn">Start Hosting Now</a>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="lost-and-found" class="container section section-light">
+            <h3>Lost & Found Alerts</h3>
+            <div class="grid" id="lost-found-grid">
+                <div class="pet-card">
+                    <img src="https://images.unsplash.com/photo-1548681528-6a5c45b66b42?q=80&w=1887" alt="Lost Cat">
+                    <h4><span class="status-badge-lost">LOST</span> Luna</h4>
+                    <p>Gray Tabby, Last seen near City Park.</p>
+                </div>
+                <div class="pet-card">
+                    <img src="https://images.unsplash.com/photo-1574144611937-0df059b5ef3e?q=80&w=1887" alt="Found Cat">
+                    <h4><span class="status-badge-found">FOUND</span> Dog</h4>
+                    <p>Small brown dog, found on Main St.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 PAWSH. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

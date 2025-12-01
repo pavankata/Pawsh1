@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAWSH Admin Panel</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --dark-color: #333;
+            --light-color: #f4f4f4;
+            --danger-color: #e74c3c;
+            --success-color: #2ecc71;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-color);
+            padding-bottom: 10px;
+        }
+        /* --- Login Form --- */
+        #admin-login-form {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .btn-primary { background: var(--primary-color); width: 100%; }
+        .btn-success { background: var(--success-color); }
+        .btn-danger { background: var(--danger-color); }
+        
+        #login-message {
+            padding: 10px; margin-bottom: 10px; border-radius: 5px; text-align: center;
+        }
+        .message-error { background: var(--danger-color); color: #fff; }
+        .message-success { background: var(--success-color); color: #fff; }
+
+        /* --- Dashboard --- */
+        #dashboard {
+            display: none; /* Hidden by default */
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr; 
+            }
+        }
+        .panel {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .item-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .item-card:last-child {
+            border-bottom: none;
+        }
+        .item-info p {
+            margin: 0;
+            font-weight: bold;
+        }
+        .item-info span {
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>PAWSH Admin Panel</h1>
+        
+        <form id="admin-login-form">
+            <h2>Admin Login</h2>
+            <div id="login-message"></div>
+            <div class="input-group">
+                <label for="admin-email">Email</label>
+                <input type="email" id="admin-email" required>
+            </div>
+            <div class="input-group">
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+        <div id="dashboard">
+            <h2>Admin Dashboard</h2>
+            <button id="logout-btn" class="btn btn-danger">Logout</button>
+            <p id="welcome-message" style="margin-bottom: 20px; font-weight: bold;"></p>
+
+            <div class="dashboard-grid">
+                
+                <div class="panel">
+                    <h3>Pending User Approvals</h3>
+                    <div id="pending-users-list">
+                        <p style="color: #777;">Loading...</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Pending Pet Approvals</h3>
+                    <div id="pending-pets-list">
+                        <p style="color: #777;">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Configuration ---
+        const API_URL = 'http://localhost:5000';
+        let adminToken = localStorage.getItem('admin_token');
+
+        // --- Get Elements ---
+        const loginForm = document.getElementById('admin-login-form');
+        const dashboard = document.getElementById('dashboard');
+        const loginMessage = document.getElementById('login-message');
+        const pendingUsersList = document.getElementById('pending-users-list');
+        const pendingPetsList = document.getElementById('pending-pets-list');
+        const logoutBtn = document.getElementById('logout-btn');
+        const welcomeMessage = document.getElementById('welcome-message');
+
+        // --- Helper: Show a Message ---
+        function showMessage(element, message, isError = true) {
+            element.textContent = message;
+            element.className = isError ? 'message-error' : 'message-success';
+        }
+
+        // --- Function to initialize the Dashboard view ---
+        function initializeDashboard(userName) {
+            loginForm.style.display = 'none';
+            dashboard.style.display = 'block';
+            welcomeMessage.textContent = `Welcome, ${userName || 'Admin'}!`;
+            loadPendingUsers();
+            loadPendingPets();
+        }
+        
+        // --- 1. LOGIN ---
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+            
+            showMessage(loginMessage, 'Logging in...', false); // Show loading message
+
+            try {
+                const res = await fetch(`${API_URL}/api/admin/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    // Check for specific backend errors (Invalid credentials, Not Admin)
+                    showMessage(loginMessage, data.message || 'Login failed: Check credentials.');
+                    throw new Error(data.message);
+                }
+
+                // --- SUCCESS! ---
+                adminToken = data.token;
+                localStorage.setItem('admin_token', adminToken); 
+                localStorage.setItem('admin_user', data.user.username);
+                
+                // Switch to dashboard view
+                initializeDashboard(data.user.username);
+
+            } catch (error) {
+                // The error message is already set by showMessage inside the block
+                console.error("Admin Login Error:", error);
+            }
+        });
+
+        // --- 2. LOGOUT ---
+        logoutBtn.addEventListener('click', () => {
+            adminToken = null;
+            localStorage.removeItem('admin_token');
+            localStorage.removeItem('admin_user');
+            loginForm.style.display = 'block';
+            dashboard.style.display = 'none';
+            showMessage(loginMessage, 'Logged out successfully.', false);
+        });
+
+        // --- 3. LOAD PENDING USERS (Called only after login) ---
+        async function loadPendingUsers() {
+            pendingUsersList.innerHTML = '<p style="color: #4a90e2;">Fetching users...</p>';
+            try {
+                const res = await fetch(`${API_URL}/api/admin/users/pending`, {
+                    headers: { 'Authorization': `Bearer ${adminToken}` } // Send the token!
+                });
+                if (!res.ok) throw new Error('Auth failed. Token expired or invalid.');
+                
+                const users = await res.json();
+                
+                pendingUsersList.innerHTML = ''; // Clear list
+                if (users.length === 0) {
+                    pendingUsersList.innerHTML = '<p>No users pending approval.</p>';
+                    return;
+                }
+
+                users.forEach(user => {
+                    const card = document.createElement('div');
+                    card.className = 'item-card';
+                    card.innerHTML = `
+                        <div class="item-info">
+                            <p>${user.username}</p>
+                            <span>${user.email} (Phone: ${user.phone})</span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-success" onclick="approveUser('${user._id}')">Approve</button>
+                        </div>
+                    `;
+                    pendingUsersList.appendChild(card);
+                });
+            } catch (error) {
+                pendingUsersList.innerHTML = `<p style="color:red;">Error: ${error.message}</p>`;
+            }
+        }
+
+        // --- 4. LOAD PENDING PETS (Called only after login) ---
+        async function loadPendingPets() {
+            pendingPetsList.innerHTML = '<p style="color: #4a90e2;">Fetching pets...</p>';
+            try {
+                const res = await fetch(`${API_URL}/api/admin/pets/pending`, {
+                    headers: { 'Authorization': `Bearer ${adminToken}` } // Send the token!
+                });
+                if (!res.ok) throw new Error('Auth failed. Token expired or invalid.');
+
+                const pets = await res.json();
+                
+                pendingPetsList.innerHTML = ''; // Clear list
+                if (pets.length === 0) {
+                    pendingPetsList.innerHTML = '<p>No pets pending approval.</p>';
+                    return;
+                }
+
+                pets.forEach(pet => {
+                    const card = document.createElement('div');
+                    card.className = 'item-card';
+                    card.innerHTML = `
+                        <div class="item-info">
+                            <p>${pet.name} (${pet.breed})</p>
+                            <span>Owner: ${pet.owner ? pet.owner.username : 'N/A'}</span>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn btn-success" onclick="approvePet('${pet._id}')">Approve</button>
+                        </div>
+                    `;
+                    pendingPetsList.appendChild(card);
+                });
+            } catch (error) {
+                pendingPetsList.innerHTML = `<p style="color:red;">Error: ${error.message}</p>`;
+            }
+        }
+
+        // --- 5. APPROVE USER (Calls API) ---
+        async function approveUser(id) {
+            if (!confirm('Are you sure you want to approve this user? They will now be able to log in.')) return;
+
+            try {
+                const res = await fetch(`${API_URL}/api/admin/users/approve/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${adminToken}` }
+                });
+                if (!res.ok) throw new Error('Failed to approve user. Check server logs.');
+                
+                loadPendingUsers(); 
+            } catch (error) {
+                alert(`Approval Failed: ${error.message}`);
+            }
+        }
+
+        // --- 6. APPROVE PET (Calls API) ---
+        async function approvePet(id) {
+            if (!confirm('Are you sure you want to approve this pet? It will become public.')) return;
+            try {
+                const res = await fetch(`${API_URL}/api/admin/pets/approve/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${adminToken}` }
+                });
+                if (!res.ok) throw new Error('Failed to approve pet. Check server logs.');
+
+                loadPendingPets(); 
+            } catch (error) {
+                alert(`Approval Failed: ${error.message}`);
+            }
+        }
+
+        // --- 7. Check if already logged in on page load ---
+        const loggedInUser = localStorage.getItem('admin_user');
+        if (adminToken && loggedInUser) {
+            initializeDashboard(loggedInUser);
+        }
+    </script>
+</body>
+</html>

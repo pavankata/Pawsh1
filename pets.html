@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse All Pets - PAWSH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">PAWSH</h1>
+            <nav>
+                <ul id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pets.html" class="active">Browse Pets</a></li>
+                    <li><a href="login.html" class="btn btn-secondary">Login</a></li>
+                    <li><a href="signup.html" class="btn">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="pet-listings-page" class="container section">
+            <h2 style="text-align: center; margin-bottom: 30px; padding-top: 20px;">All Available Pets</h2>
+            
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label for="filter-type">Animal</label>
+                    <select id="filter-type" name="type">
+                        <option value="all">All Animals</option>
+                        <option value="dog">Dog</option>
+                        <option value="cat">Cat</option>
+                        <option value="other">Other (Bird, etc.)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-color">Color</label>
+                    <select id="filter-color" name="color">
+                        <option value="all">Any Color</option>
+                        <option value="black">Black</option>
+                        <option value="white">White</option>
+                        <option value="brown">Brown</option>
+                        <option value="mixed">Mixed/Spotted</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-gender">Gender</label>
+                    <select id="filter-gender" name="gender">
+                        <option value="all">Any Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <button class="btn" id="filter-btn">Apply Filters</button>
+            </div>
+
+            <div class="grid" id="pets-grid">
+                <div class="pet-card">
+                    <img src="https://i.ibb.co/hC8j3z8/buddy.jpg" alt="Buddy">
+                    <h4>Buddy</h4>
+                    <p>Golden Retriever, 3 years old</p>
+                    <span class="status-badge">Available for Hosting</span>
+                </div>
+                <div class="pet-card">
+                    <img src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?q=80&w=1780" alt="Mittens">
+                    <h4>Mittens</h4>
+                    <p>Tabby Cat, 2 years old</p>
+                    <span class="status-badge">Available for Hosting</span>
+                </div>
+                <div class="pet-card">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=1862" alt="Rex">
+                    <h4>Rex</h4>
+                    <p>German Shepherd, 5 years old</p>
+                    <span class="status-badge">Available for Adoption</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 PAWSH. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

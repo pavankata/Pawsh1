@@ -1,0 +1,388 @@
+/* --- Global Styles --- */
+:root {
+    --primary-color: #4a90e2; /* A friendly blue */
+    --secondary-color: #50e3c2; /* A vibrant teal/green */
+    --dark-color: #333;
+    --light-color: #f4f4f4;
+    --danger-color: #e74c3c; /* For 'Lost' badge / errors */
+    --success-color: #2ecc71; /* For success messages */
+    --info-color: #3498db; /* For 'Found' badge */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: #fff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Utility Classes --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: #3a7ac8;
+}
+
+.btn-secondary {
+    background: #ccc;
+    color: var(--dark-color);
+}
+.btn-secondary:hover {
+    background: #bbb;
+}
+
+/* --- Authentication Page Styles (Login/Signup/OTP/Add-Pet) --- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--light-color);
+    padding: 20px 0;
+}
+
+.auth-form {
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 450px; /* Default for login/signup */
+}
+
+/* Fix for Add-Pet form to make it wider */
+.auth-form[style*="max-width: 650px;"] {
+    max-width: 650px !important;
+}
+
+
+.auth-form h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.auth-form p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #777;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Base style for all form inputs */
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="tel"],
+.input-group input[type="number"],
+.input-group input[type="password"],
+.input-group input[type="file"],
+.input-group textarea,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.auth-form .btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+.auth-switch {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+/* Message Area for Errors/Success */
+#message-area {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    display: none; 
+}
+.message-success {
+    background: var(--success-color);
+    color: #fff;
+    display: block !important;
+}
+.message-error {
+    background: var(--danger-color);
+    color: #fff;
+    display: block !important;
+}
+
+
+/* --- Signup/Add Pet Form Fixes (for alignment) --- */
+.radio-group, .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; 
+    background: #f9f9f9; 
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.radio-group label, .checkbox-group label {
+    font-weight: normal;
+    display: flex;
+    align-items: center; 
+    gap: 10px; 
+}
+
+input[type="radio"], input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0; 
+}
+
+
+/* --- ADD-PET FORM SPECIFIC STYLES --- */
+.input-group-half {
+    display: flex;
+    gap: 20px;
+}
+.input-group-half .input-group {
+    width: 50%;
+}
+.input-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+/* END ADD-PET FORM STYLES */
+
+
+/* --- Home Page Styles --- */
+
+/* Navbar */
+.navbar {
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+}
+
+.navbar nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.navbar nav li {
+    margin-left: 20px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--primary-color);
+}
+
+.navbar nav a.btn {
+    color: #fff !important; 
+}
+
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1525253086316-d0c936c814f8?q=80&w=2070') no-repeat center center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+/* --- Homepage Section Base --- */
+.section {
+    padding: 40px 0;
+}
+.section-light {
+    background-color: var(--light-color);
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+.section h3 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+/* --- Homepage Feature Section (4-column grid) --- */
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 25px;
+}
+@media (min-width: 550px) {
+    .feature-grid {
+        grid-template-columns: 1fr 1fr; 
+    }
+}
+@media (min-width: 992px) {
+    .feature-grid {
+        grid-template-columns: repeat(4, 1fr); 
+    }
+}
+
+.feature-card {
+    background: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    padding: 25px;
+    text-align: center;
+}
+.feature-card h4 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+.feature-card p {
+    margin-bottom: 20px;
+}
+
+
+/* --- Homepage Filter Bar --- */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    border: 1px solid #ddd;
+    align-items: flex-end;
+}
+
+/* --- Pet Grid & Card Styles --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.pet-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.pet-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.pet-card h4 {
+    font-size: 1.5rem;
+    margin: 15px 20px 5px 20px;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+
+.pet-card p {
+    margin: 0 20px 15px 20px;
+    color: #555;
+}
+
+.pet-card .status-badge {
+    display: inline-block;
+    background: var(--secondary-color);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin: 0 20px 20px 20px;
+}
+
+/* --- Homepage Lost & Found Badges --- */
+.status-badge-lost, .status-badge-found {
+    padding: 3px 8px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-right: 10px;
+}
+.status-badge-lost { background: var(--danger-color); }
+.status-badge-found { background: var(--info-color); }
+
+/* Footer */
+.footer {
+    background: var(--dark-color);
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+}
