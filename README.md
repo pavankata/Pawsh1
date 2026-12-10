@@ -399,7 +399,7 @@ Used for real-time communication between connected users.
 
 The exact endpoints should be updated to match the routes actually present in your PAWSH repository.
 
-🔐 Environment Variables
+ Environment Variables
 Variable	Description
 PORT	Backend server port
 MONGODB_URI	MongoDB connection string
@@ -410,20 +410,20 @@ OTP_SECRET	Secret used for OTP/security operations
 
 PAWSH can be extended with:
 
-🐾 AI-powered pet recommendations
-❤️ Personalized adoption matching
-📍 Shelter discovery
-🗺️ Location-based adoption services
-🔔 Push notifications
-📱 Dedicated mobile application
-🧠 AI-assisted pet compatibility scoring
-🐶 Pet health record management
-📸 AI-based pet profile enhancement
-💳 Online donation support
-🏠 Foster-care management
-📊 Adoption analytics dashboard
+ AI-powered pet recommendations
+ Personalized adoption matching
+ Shelter discovery
+ Location-based adoption services
+ Push notifications
+ Dedicated mobile application
+ AI-assisted pet compatibility scoring
+ Pet health record management
+ AI-based pet profile enhancement
+ Online donation support
+ Foster-care management
+ Adoption analytics dashboard
 
-🏆 Conclusion
+ Conclusion
 PAWSH transforms the traditional pet adoption experience into a modern digital platform.
 By combining pet discovery, user authentication, email verification, structured pet information, administrative approval, real-time communication and Progressive Web Application technology, PAWSH provides a centralized environment for connecting people with pets.
 The platform focuses on making pet adoption more accessible, organized, interactive and user-friendly, while providing a foundation that can be expanded with AI, personalized recommendations and additional animal-care services in the future.
